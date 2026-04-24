@@ -1,0 +1,20 @@
+# Binaries
+/trellocli
+/trello
+*.exe
+
+# Env
+.env
+.env.local
+*.env
+
+# Go
+/vendor/
+/bin/
+/dist/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
