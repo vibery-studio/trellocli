@@ -68,6 +68,31 @@ trellocli card comment --id <cardID> --text "Moved to blocked"
 | `label` | Board labels |
 | `member`| Board members |
 | `env`   | Show loaded .env and resolved values |
+| `raw`   | Generic API passthrough — hit any Trello endpoint |
+
+### Raw (escape hatch)
+
+For endpoints not wrapped as first-class commands:
+
+```bash
+# GET with query params
+trellocli raw GET /boards/{id}/actions --query filter=commentCard --query limit=50
+
+# POST with JSON fields
+trellocli raw POST /checklists --field idCard=XYZ --field name=Prelaunch
+
+# PUT with raw JSON
+trellocli raw PUT /cards/XYZ --json '{"due":"2026-05-01T10:00:00Z"}'
+
+# Body from file or stdin
+trellocli raw POST /cards --json @newcard.json
+echo '{"name":"Hi","idList":"..."}' | trellocli raw POST /cards --json @-
+
+# DELETE
+trellocli raw DELETE /cards/XYZ
+```
+
+Auth key+token are appended automatically. See `trellocli raw -h` for full flag list.
 
 Run `trellocli <group>` for subcommands, or `trellocli <group> <cmd> -h` for flags.
 

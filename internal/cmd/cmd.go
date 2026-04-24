@@ -54,6 +54,9 @@ func Dispatch(args []string) error {
 	if head == "env" {
 		return envCheck(rest)
 	}
+	if head == "raw" {
+		return rawCmd(rest)
+	}
 
 	for _, g := range Groups {
 		if g.Name == head {
@@ -151,6 +154,7 @@ Groups:
 
 Utilities:
   env       Show which .env file is loaded and resolved values
+  raw       Generic API passthrough (escape hatch for any Trello endpoint)
 
 Global flags:
   --format <json|table|id>   Output format (default: json; env TRELLO_FORMAT)
